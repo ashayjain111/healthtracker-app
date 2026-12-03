@@ -13,3 +13,6 @@ A story may move to **Done** only when all of these are true:
 2. The linked pull request is **merged** into `main` (Jira automation moves the story to Done on merge).
 3. Acceptance criteria in the Jira story are met and checked by QA on the merged build.
 4. No open bugs of priority High or above linked to the story.
+## Browser prototype
+
+Run `python -m http.server 8000` and open http://localhost:8000. Log steps, sleep and water for a date, review the seven-day chart, and export your entries as CSV. Choose an existing date to edit its entry. This prototype stores data in the current browser. Server sync and the course Jira workflow are separate deliverables.
