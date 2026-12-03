@@ -30,7 +30,7 @@ async function sync(upload) {
     const headers = { Authorization: 'Bearer ' + authorization };
     const response = await fetch('/api/sync', { headers, cache: 'no-store' });
     let remote = {};
-    const etag = response.headers.get('ETag');
+    const etag = response.headers.get('X-Backup-Version');
     if (response.ok) {
       const { iv, ciphertext } = await response.json();
       const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(ciphertext));
@@ -44,7 +44,7 @@ async function sync(upload) {
       const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(JSON.stringify({ ...remote, ...entries })));
       const result = await fetch('/api/sync', {
         method: 'PUT',
-        headers: { ...headers, 'Content-Type': 'application/json', ...(etag ? { 'If-Match': etag } : {}) },
+        headers: { ...headers, 'Content-Type': 'application/json', ...(etag ? { 'X-Backup-Version': etag } : {}) },
         body: JSON.stringify({ iv: hex(iv), ciphertext: hex(new Uint8Array(ciphertext)) })
       });
       if (result.status === 409) throw new Error('Another device changed the backup. Try again.');

@@ -41,7 +41,7 @@ async function handle(request) {
       const result = await get(pathname, { access: 'private', useCache: false });
       if (!result) return reply(404, 'No backup exists.');
       return new Response(result.stream, {
-        headers: { ...responseHeaders, 'Content-Type': 'application/json', ETag: result.blob.etag }
+        headers: { ...responseHeaders, 'Content-Type': 'application/json', 'X-Backup-Version': result.blob.etag }
       });
     }
     if (request.method !== 'PUT') return reply(405, 'Method not allowed.');
@@ -53,7 +53,7 @@ async function handle(request) {
       || typeof data.ciphertext !== 'string' || !/^(?:[a-f0-9]{2}){16,}$/.test(data.ciphertext)) {
       return reply(400, 'Invalid encrypted backup.');
     }
-    const ifMatch = request.headers.get('if-match');
+    const ifMatch = request.headers.get('x-backup-version');
     if (!ifMatch) {
       const existing = await get(pathname, { access: 'private', useCache: false });
       if (existing) {
