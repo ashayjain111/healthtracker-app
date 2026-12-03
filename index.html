@@ -6,12 +6,24 @@
   <title>HealthTracker</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="sync.js" defer></script>
 </head>
 <body style="--accent: #8edaff">
   <main>
     <header><p class="kicker">YOUR DAILY WELLNESS LOG</p><h1>HealthTracker</h1><p>Build a clearer picture of your movement, rest, and hydration.</p></header>
     <p id="storage" role="status"></p>
     <div class="grid"><section class="panel"><h2>Log your day</h2><form id="log"><label>Date<input name="date" type="date" required></label><label>Steps<input name="steps" type="number" required min="0" max="1000000"></label><label>Sleep (hours)<input name="sleep" type="number" required min="0" max="24" step=".1"></label><label>Water (mL)<input name="water" type="number" required min="0" max="50000"></label><button>Save entry</button></form><p id="notice" role="status"></p></section><section class="panel"><h2>Seven-day progress</h2><label>Metric<select id="metric"><option value="steps">Steps</option><option value="sleep">Sleep (hours)</option><option value="water">Water (mL)</option></select></label><ul id="chart"></ul><button id="export" type="button">Export CSV</button></section></div>
+  <section class="panel sync-panel" aria-labelledby="sync-title">
+      <h2 id="sync-title">Encrypted sync</h2>
+      <p>Keep your recovery key somewhere safe. Use it on another device to restore your entries.</p>
+      <label>Recovery key<input id="sync-key" type="password" autocomplete="off" spellcheck="false" maxlength="64"></label>
+      <div class="sync-actions">
+        <button id="generate-key" type="button">Generate and show key</button>
+        <button id="backup" type="button">Back up</button>
+        <button id="restore" type="button">Restore</button>
+      </div>
+      <p id="sync-status" role="status"></p>
+    </section>
   </main>
 </body>
 </html>

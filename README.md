@@ -15,4 +15,6 @@ A story may move to **Done** only when all of these are true:
 4. No open bugs of priority High or above linked to the story.
 ## Browser prototype
 
-Run `python -m http.server 8000` and open http://localhost:8000. Log steps, sleep and water for a date, review the seven-day chart, and export your entries as CSV. Choose an existing date to edit its entry. This prototype stores data in the current browser. Server sync and the course Jira workflow are separate deliverables.
+Run `python -m http.server 8000` and open http://localhost:8000. Log steps, sleep and water for a date, review the seven-day chart, and export your entries as CSV. Choose an existing date to edit its entry. This app keeps a local copy. On Vercel, generate a recovery key, back up your entries, then enter the key on another device and restore. Entries are encrypted before upload. Keep the recovery key safe because it cannot be recovered.
+
+The deployment requires a connected private Vercel Blob store. Vercel provides the server-only `BLOB_READ_WRITE_TOKEN`.
