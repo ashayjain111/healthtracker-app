@@ -1,5 +1,13 @@
 # HealthTracker App
 
+A mobile-friendly wellness log for steps, sleep, and hydration, with seven-day charts, CSV export, and encrypted cross-device backup.
+
+**[Open the Vercel site](https://healthtracker-app-gold.vercel.app)**
+
+## Deployment and demo
+
+Log a day, choose Generate and show key, and select Back up. Enter the same recovery key on a second device and select Restore. Keep the key safe. The browser encrypts entries before upload.
+
 Course project for **CSET-455 Agile Software Development** (Lab 6) — a mobile app that lets
 users log steps, sleep and water, see progress charts and sync their data to the server.
 
